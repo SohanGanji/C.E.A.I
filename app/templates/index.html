@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ColdEmail AI — Outreach Studio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'primary': '#BDC2FF',
+            'on-primary': '#121F8B',
+            'primary-container': '#5E6AD2',
+            'on-primary-container': '#FDFAFF',
+            'secondary': '#D0BCFF',
+            'on-secondary': '#3C0091',
+            'secondary-container': '#571BC1',
+            'on-secondary-container': '#E9DDFF',
+            'tertiary': '#FFB867',
+            'on-tertiary': '#482900',
+            'tertiary-container': '#A56500',
+            'on-tertiary-container': '#FFFAF8',
+            'error': '#FFB4AB',
+            'on-error': '#690005',
+            'error-container': '#93000A',
+            'on-error-container': '#FFDAD6',
+            'success': '#6EE7B7',
+            'on-success': '#022C22',
+            'success-container': '#064E3B',
+            'on-success-container': '#D1FAE5',
+            'warning': '#FCD34D',
+            'on-warning': '#451A03',
+            'warning-container': '#78350F',
+            'on-warning-container': '#FEF3C7',
+            'background': '#121317',
+            'on-background': '#E3E2E8',
+            'surface': '#121317',
+            'surface-dim': '#0D0E12',
+            'surface-bright': '#38393E',
+            'surface-container-lowest': '#0D0E12',
+            'surface-container-low': '#1A1B20',
+            'surface-container': '#1F1F24',
+            'surface-container-high': '#292A2E',
+            'surface-container-highest': '#343439',
+            'on-surface': '#E3E2E8',
+            'surface-variant': '#292A2E',
+            'on-surface-variant': '#9E9EAE',
+            'outline': '#767684',
+            'outline-variant': '#2A2B34',
+            'inverse-surface': '#E3E2E8',
+            'inverse-on-surface': '#1A1B20',
+            'inverse-primary': '#4854BB',
+          },
+          borderRadius: {
+            'sm': '6px',
+            'DEFAULT': '8px',
+            'md': '12px',
+            'lg': '16px',
+            'full': '9999px',
+          },
+          fontFamily: {
+            'display': ['"Inter"', 'sans-serif'],
+            'headline': ['"Inter"', 'sans-serif'],
+            'title': ['"Inter"', 'sans-serif'],
+            'body': ['"Inter"', 'sans-serif'],
+            'label': ['"Inter"', 'sans-serif'],
+            'mono': ['"JetBrains Mono"', 'monospace'],
+          },
+          fontSize: {
+            'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '600' }],
+            'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+            'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.25px', fontWeight: '600' }],
+            'title-md': ['15px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+            'body-md': ['14px', { lineHeight: '22px', fontWeight: '400' }],
+            'body-sm': ['13px', { lineHeight: '20px', fontWeight: '400' }],
+            'label-lg': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+            'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+            'mono-md': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+            'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+          },
+          transitionDuration: {
+            'state-change': '120ms',
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet" />
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .view-panel { display: none; }
+    .view-panel.active { display: flex; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex bg-surface">
+    <!-- Persistent Left Sidebar (260px) -->
+    <aside class="w-[260px] shrink-0 min-h-screen sticky top-0 h-screen bg-surface-container-lowest border-r border-outline-variant flex flex-col justify-between p-4">
+      <div class="flex flex-col gap-6">
+        <!-- Brand Logo -->
+        <div class="flex items-center gap-3 px-2 py-1">
+          <div class="w-8 h-8 rounded bg-primary-container flex items-center justify-center text-on-primary-container shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">bolt</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-title text-title-md text-on-surface">ColdEmail AI</span>
+            <span class="font-label text-label-sm text-on-surface-variant">Outreach Studio</span>
+          </div>
+        </div>
+
+        <!-- Navigation -->
+        <nav aria-label="Primary Navigation" class="flex flex-col gap-1">
+          <button type="button" data-view="overview" class="nav-item flex items-center justify-between px-2.5 py-2 rounded bg-surface-container-high text-on-surface transition-colors duration-state-change text-left cursor-pointer">
+            <span class="flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-title-md text-primary nav-icon" aria-hidden="true">dashboard</span>
+              <span class="font-label text-label-lg">Overview</span>
+            </span>
+          </button>
+
+          <button type="button" data-view="opportunities" class="nav-item flex items-center justify-between px-2.5 py-2 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors duration-state-change text-left cursor-pointer">
+            <span class="flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-title-md nav-icon" aria-hidden="true">travel_explore</span>
+              <span class="font-label text-label-lg">Opportunities</span>
+            </span>
+            <span id="nav-opps-count" class="font-mono text-mono-sm px-1.5 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant tabular-nums">0</span>
+          </button>
+
+          <button type="button" data-view="companies" class="nav-item flex items-center justify-between px-2.5 py-2 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors duration-state-change text-left cursor-pointer">
+            <span class="flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-title-md nav-icon" aria-hidden="true">apartment</span>
+              <span class="font-label text-label-lg">Proactive Companies</span>
+            </span>
+            <span id="nav-comp-count" class="font-mono text-mono-sm px-1.5 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant tabular-nums">0</span>
+          </button>
+
+          <button type="button" data-view="studio" class="nav-item flex items-center justify-between px-2.5 py-2 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors duration-state-change text-left cursor-pointer">
+            <span class="flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-title-md nav-icon" aria-hidden="true">edit_note</span>
+              <span class="font-label text-label-lg">Email Studio</span>
+            </span>
+            <span id="nav-drafts-count" class="font-mono text-mono-sm px-1.5 py-0.5 rounded-full bg-primary-container text-on-primary-container tabular-nums">0</span>
+          </button>
+
+          <button type="button" data-view="gmail" class="nav-item flex items-center justify-between px-2.5 py-2 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors duration-state-change text-left cursor-pointer">
+            <span class="flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-title-md nav-icon" aria-hidden="true">mail</span>
+              <span class="font-label text-label-lg">Gmail Two-Sections</span>
+            </span>
+            <span id="nav-inbox-count" class="font-mono text-mono-sm px-1.5 py-0.5 rounded-full bg-success-container text-on-success-container tabular-nums">0</span>
+          </button>
+
+          <button type="button" data-view="resumes" class="nav-item flex items-center justify-between px-2.5 py-2 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors duration-state-change text-left cursor-pointer">
+            <span class="flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-title-md nav-icon" aria-hidden="true">description</span>
+              <span class="font-label text-label-lg">Resumes &amp; Profile</span>
+            </span>
+            <span id="nav-resumes-count" class="font-mono text-mono-sm px-1.5 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant tabular-nums">0</span>
+          </button>
+
+          <button type="button" data-view="settings" class="nav-item flex items-center justify-between px-2.5 py-2 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors duration-state-change text-left cursor-pointer">
+            <span class="flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-title-md nav-icon" aria-hidden="true">settings</span>
+              <span class="font-label text-label-lg">Settings &amp; Gmail</span>
+            </span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Bottom Status Card -->
+      <div class="p-3.5 rounded-md bg-surface-container-low border border-outline-variant flex flex-col gap-3">
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span id="sidebar-gmail-badge" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant border border-outline-variant">
+            <span id="sidebar-gmail-dot" class="w-1.5 h-1.5 rounded-full bg-warning" aria-hidden="true"></span>
+            <span id="sidebar-gmail-text" class="font-label text-label-sm">Gmail Not Connected</span>
+          </span>
+          <span id="sidebar-dryrun-badge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container">
+            <span class="font-label text-label-sm">Dry-Run Mode</span>
+          </span>
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <span class="font-label text-label-sm text-on-surface-variant">Daily Send Quota</span>
+          <div class="w-full h-1.5 rounded-full bg-surface-container-high overflow-hidden" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="30">
+            <div id="quota-bar" class="h-full rounded-full bg-primary-container transition-all duration-300" style="width: 0%"></div>
+          </div>
+          <span id="quota-text" class="font-mono text-mono-sm text-on-surface tabular-nums">0 / 30 sent today</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 min-w-0 p-8">
+      <!-- VIEW 1: OVERVIEW -->
+      <section id="view-overview" class="view-panel active max-w-5xl mx-auto flex-col gap-8">
+        <header class="flex flex-wrap items-center justify-between gap-4">
+          <div class="flex flex-col gap-1">
+            <h1 class="font-headline text-headline-lg text-on-surface">Overview</h1>
+            <p class="font-body text-body-md text-on-surface-variant">Your automated internship &amp; job cold-outreach pipeline at a glance.</p>
+          </div>
+          <div class="flex items-center gap-3">
+            <button type="button" onclick="syncGmailInbox()" class="inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded bg-surface-container-high text-on-surface border border-outline-variant hover:bg-surface-bright transition-colors duration-state-change cursor-pointer">
+              <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">sync</span>
+              <span class="font-label text-label-lg">Sync Gmail</span>
+            </button>
+            <button type="button" onclick="switchView('opportunities')" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-primary-container text-on-primary-container hover:bg-inverse-primary transition-colors duration-state-change cursor-pointer">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">travel_explore</span>
+              <span class="font-label text-label-lg">Discover Roles</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- 4 KPI Cards -->
+        <section aria-label="Key Outreach Metrics" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 items-stretch">
+          <article class="h-full p-5 rounded-md bg-surface-container-low border border-outline-variant flex flex-col justify-between gap-3">
+            <header class="flex items-center justify-between gap-2">
+              <h2 class="font-label text-label-lg text-on-surface-variant">Opportunities Found</h2>
+              <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">travel_explore</span>
+            </header>
+            <div class="flex items-center gap-2.5">
+              <p id="kpi-opps" class="font-display text-display-lg text-on-surface tabular-nums">0</p>
+              <span class="font-mono text-mono-sm text-success">active</span>
+            </div>
+          </article>
+
+          <article class="h-full p-5 rounded-md bg-surface-container-low border border-outline-variant flex flex-col justify-between gap-3">
+            <header class="flex items-center justify-between gap-2">
+              <h2 class="font-label text-label-lg text-on-surface-variant">Drafts Ready</h2>
+              <span class="material-symbols-outlined text-title-md text-secondary" aria-hidden="true">edit_note</span>
+            </header>
+            <div class="flex items-center gap-2.5">
+              <p id="kpi-drafts" class="font-display text-display-lg text-on-surface tabular-nums">0</p>
+              <span class="font-mono text-mono-sm text-on-surface-variant">AI-matched</span>
+            </div>
+          </article>
+
+          <article class="h-full p-5 rounded-md bg-surface-container-low border border-outline-variant flex flex-col justify-between gap-3">
+            <header class="flex items-center justify-between gap-2">
+              <h2 class="font-label text-label-lg text-on-surface-variant">Cold Emails Sent</h2>
+              <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">send</span>
+            </header>
+            <div class="flex items-center gap-2.5">
+              <p id="kpi-sent" class="font-display text-display-lg text-on-surface tabular-nums">0</p>
+              <span id="kpi-sent-today" class="font-mono text-mono-sm text-primary tabular-nums">0 today</span>
+            </div>
+          </article>
+
+          <article class="h-full p-5 rounded-md bg-surface-container-low border border-outline-variant flex flex-col justify-between gap-3">
+            <header class="flex items-center justify-between gap-2">
+              <h2 class="font-label text-label-lg text-on-surface-variant">Opportunities Inbox</h2>
+              <span class="material-symbols-outlined text-title-md text-success" aria-hidden="true">inbox</span>
+            </header>
+            <div class="flex items-center gap-2.5">
+              <p id="kpi-inbox" class="font-display text-display-lg text-on-surface tabular-nums">0</p>
+              <span id="kpi-inbox-unread" class="font-mono text-mono-sm text-warning tabular-nums">0 unread</span>
+            </div>
+          </article>
+        </section>
+
+        <!-- Launch Checklist + System & Gmail Health -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <section class="lg:col-span-7 p-6 rounded-md bg-surface-container-low border border-outline-variant flex flex-col gap-5">
+            <header class="flex items-center justify-between gap-4">
+              <div class="flex flex-col gap-0.5">
+                <h2 class="font-headline text-headline-md text-on-surface">Launch Checklist</h2>
+                <p class="font-body text-body-sm text-on-surface-variant">Complete these 4 steps to run your automated outreach loop.</p>
+              </div>
+              <span id="checklist-progress" class="font-mono text-mono-sm px-2.5 py-1 rounded-full bg-surface-container-high text-primary tabular-nums">0 / 4 done</span>
+            </header>
+            <div id="launch-checklist" class="flex flex-col gap-2.5"></div>
+          </section>
+
+          <section class="lg:col-span-5 p-6 rounded-md bg-surface-container-low border border-outline-variant flex flex-col gap-5">
+            <header class="flex items-center justify-between gap-2">
+              <div class="flex flex-col gap-0.5">
+                <h2 class="font-headline text-headline-md text-on-surface">System &amp; Gmail Health</h2>
+                <p class="font-body text-body-sm text-on-surface-variant">OAuth sync status &amp; label routing.</p>
+              </div>
+              <span id="health-badge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container">
+                <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+                <span class="font-label text-label-sm">Ready</span>
+              </span>
+            </header>
+
+            <div class="p-4 rounded bg-surface-container border border-outline-variant flex flex-col gap-1.5">
+              <span class="font-label text-label-sm text-on-surface-variant">Connected Gmail Account</span>
+              <div class="flex items-center justify-between gap-2">
+                <span id="health-gmail-email" class="font-mono text-mono-md text-on-surface">Not connected (Dry-Run ready)</span>
+                <span id="health-ai-engine" class="font-mono text-mono-sm text-primary">Template Engine</span>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-2.5">
+              <span class="font-label text-label-lg text-on-surface">Synced Gmail Labels</span>
+              <div class="p-3.5 rounded bg-surface-container border border-outline-variant flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5">
+                  <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">label</span>
+                  <span id="health-lbl-sent" class="font-mono text-mono-md text-on-surface">ColdEmail/Sent</span>
+                </div>
+                <span id="health-sent-count" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">0 threads</span>
+              </div>
+
+              <div class="p-3.5 rounded bg-surface-container border border-outline-variant flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5">
+                  <span class="material-symbols-outlined text-title-md text-success" aria-hidden="true">label</span>
+                  <span id="health-lbl-opp" class="font-mono text-mono-md text-on-surface">ColdEmail/Opportunities</span>
+                </div>
+                <span id="health-opp-count" class="font-mono text-mono-sm text-warning tabular-nums">0 threads</span>
+              </div>
+            </div>
+
+            <div class="pt-3 border-t border-outline-variant flex items-center justify-between gap-2">
+              <button type="button" onclick="switchView('settings')" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface cursor-pointer">Configure Settings</button>
+              <button type="button" onclick="switchView('gmail')" class="font-label text-label-lg text-primary hover:underline cursor-pointer">View Inbox</button>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <!-- VIEW 2: OPPORTUNITIES DISCOVERY -->
+      <section id="view-opportunities" class="view-panel max-w-5xl mx-auto flex-col gap-6">
+        <header class="flex flex-wrap items-center justify-between gap-4">
+          <div class="flex flex-col gap-1">
+            <h1 class="font-headline text-headline-lg text-on-surface">Opportunities Discovery</h1>
+            <p class="font-body text-body-md text-on-surface-variant">Search live job boards, import any role URL, and let AI match your best resume.</p>
+          </div>
+          <button type="button" onclick="openManualOppModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded bg-surface-container-high text-on-surface border border-outline-variant hover:bg-surface-bright transition-colors duration-state-change cursor-pointer">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+            <span class="font-label text-label-lg">Add Manually</span>
+          </button>
+        </header>
+
+        <!-- Search & Filter Bar -->
+        <section class="p-5 rounded-md bg-surface-container-low border border-outline-variant flex flex-col gap-4">
+          <form id="discover-form" class="flex flex-wrap items-center gap-3">
+            <div class="relative flex-1 min-w-[240px] flex items-center">
+              <span aria-hidden="true" class="material-symbols-outlined text-title-md text-on-surface-variant absolute left-3 pointer-events-none">search</span>
+              <input id="discover-query" type="search" value="software engineer intern" placeholder="e.g. backend intern, AI ML intern..." required class="w-full pl-9 pr-3 py-2 rounded bg-surface-container-lowest border border-outline-variant text-body-md text-on-surface placeholder-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none" />
+            </div>
+
+            <label class="inline-flex items-center gap-2 px-3 py-2 rounded bg-surface-container border border-outline-variant cursor-pointer">
+              <input id="discover-intern-only" type="checkbox" checked class="rounded-sm bg-surface-container-lowest border-outline text-primary-container focus:ring-primary" />
+              <span class="font-label text-label-lg text-on-surface">Internships only</span>
+            </label>
+
+            <button id="discover-btn" type="submit" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-primary-container text-on-primary-container hover:bg-inverse-primary transition-colors duration-state-change cursor-pointer">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">api</span>
+              <span class="font-label text-label-lg">Search Job APIs</span>
+            </button>
+
+            <button type="button" onclick="rescoreAll()" class="inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded bg-surface-container-high text-on-surface border border-outline-variant hover:bg-surface-bright transition-colors duration-state-change cursor-pointer">
+              <span class="font-label text-label-lg">Re-Score Matches</span>
+            </button>
+          </form>
+
+          <!-- Quick-launch pills -->
+          <div id="search-links-box" class="flex flex-wrap items-center gap-2"></div>
+
+          <!-- Paste-any-URL importer bar -->
+          <form id="import-url-form" class="pt-3 border-t border-outline-variant flex flex-wrap items-center gap-3">
+            <div class="relative flex-1 min-w-[240px] flex items-center">
+              <span aria-hidden="true" class="material-symbols-outlined text-title-md text-on-surface-variant absolute left-3 pointer-events-none">link</span>
+              <input id="import-url-input" type="url" placeholder="Paste any LinkedIn, Greenhouse, Lever, Ashby, or careers URL to import..." required class="w-full pl-9 pr-3 py-2 rounded bg-surface-container-lowest border border-outline-variant text-body-sm text-on-surface placeholder-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none" />
+            </div>
+            <button type="submit" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-surface-container-high text-on-surface border border-outline-variant hover:bg-surface-bright transition-colors duration-state-change cursor-pointer">
+              <span class="font-label text-label-lg">Import URL</span>
+            </button>
+          </form>
+        </section>
+
+        <!-- Opportunity Cards Grid -->
+        <section id="opportunities-list" aria-label="Discovered Opportunities" class="grid grid-cols-1 lg:grid-cols-2 gap-4 items-stretch"></section>
+      </section>
+
+      <!-- VIEW 3: PROACTIVE COMPANIES -->
+      <section id="view-companies" class="view-panel max-w-5xl mx-auto flex-col gap-6">
+        <header class="flex flex-wrap items-center justify-between gap-4">
+          <div class="flex flex-col gap-1">
+            <h1 class="font-headline text-headline-lg text-on-surface">Proactive Companies</h1>
+            <p class="font-body text-body-md text-on-surface-variant">Pitch internship-friendly teams directly—even when no public roles are listed.</p>
+          </div>
+        </header>
+
+        <!-- Add Company + CSV Import -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <form id="company-form" class="lg:col-span-7 p-5 rounded-md bg-surface-container-low border border-outline-variant flex flex-col gap-3">
+            <h2 class="font-title text-title-md text-on-surface">Add Internship-Friendly Company</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <input type="text" id="comp-name" placeholder="Company Name (e.g. Stripe)" required class="px-3 py-2 rounded bg-surface-container-lowest border border-outline-variant text-body-sm text-on-surface focus:border-primary focus:outline-none" />
+              <input type="email" id="comp-contact-email" placeholder="Contact Email (e.g. talent@stripe.com)" class="px-3 py-2 rounded bg-surface-container-lowest border border-outline-variant text-body-sm text-on-surface focus:border-primary focus:outline-none" />
+              <input type="text" id="comp-domain" placeholder="Domain (e.g. stripe.com)" class="px-3 py-2 rounded bg-surface-container-lowest border border-outline-variant text-body-sm text-on-surface focus:border-primary focus:outline-none" />
+              <input type="text" id="comp-industry" placeholder="Industry (e.g. Fintech)" class="px-3 py-2 rounded bg-surface-container-lowest border border-outline-variant text-body-sm text-on-surface focus:border-primary focus:outline-none" />
+            </div>
+            <input type="url" id="comp-careers" placeholder="Careers URL (optional)" class="px-3 py-2 rounded bg-surface-container-lowest border border-outline-variant text-body-sm text-on-surface focus:border-primary focus:outline-none" />
+            <input type="text" id="comp-notes" placeholder="Notes / pitch angle..." class="px-3 py-2 rounded bg-surface-container-lowest border border-outline-variant text-body-sm text-on-surface focus:border-primary focus:outline-none" />
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+              <div class="flex items-center gap-4">
+                <label class="inline-flex items-center gap-2 cursor-pointer text-label-sm text-on-surface">
+                  <input type="checkbox" id="comp-interns" checked class="rounded-sm bg-surface-container-lowest border-outline text-primary-container focus:ring-primary" />
+                  Accepts Internships
+                </label>
+                <label class="inline-flex items-center gap-2 cursor-pointer text-label-sm text-on-surface">
+                  <input type="checkbox" id="comp-open" class="rounded-sm bg-surface-container-lowest border-outline text-primary-container focus:ring-primary" />
+                  Has Open Roles
+                </label>
+              </div>
+              <button type="submit" class="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-primary-container text-on-primary-container hover:bg-inverse-primary transition-colors duration-state-change cursor-pointer font-label text-label-lg">Add Company</button>
+            </div>
+          </form>
+
+          <form id="csv-import-form" class="lg:col-span-5 p-5 rounded-md bg-surface-container-low border border-dashed border-outline hover:border-primary transition-colors duration-state-change flex flex-col justify-between gap-4">
+            <div class="flex items-start gap-3">
+              <div class="w-10 h-10 rounded bg-surface-container-high border border-outline-variant flex items-center justify-center text-primary shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">upload_file</span>
+              </div>
+              <div class="flex flex-col gap-1">
+                <span class="font-title text-title-md text-on-surface">Bulk Import Target Companies (CSV)</span>
+                <span class="font-body text-body-sm text-on-surface-variant">Columns: <code class="font-mono text-mono-sm text-primary">name, domain, industry, careers_url, accepts_internships, has_open_roles, contact_email, notes</code></span>
+              </div>
+            </div>
+            <input type="file" id="csv-file" accept=".csv" required class="text-body-sm text-on-surface-variant file:mr-3 file:py-1.5 file:px-3 file:rounded file:border-0 file:bg-surface-container-high file:text-on-surface file:font-label file:text-label-sm cursor-pointer" />
+            <button type="submit" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-surface-container-high text-on-surface border border-outline-variant hover:bg-surface-bright transition-colors duration-state-change cursor-pointer font-label text-label-lg">Import CSV &amp; Create Targets</button>
+          </form>
+        </div>
+
+        <!-- Directory Table -->
+        <section class="rounded-md bg-surface-container-low border border-outline-variant overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-outline-variant bg-surface-container">
+                  <th class="px-5 py-3.5 font-label text-label-sm text-on-surface-variant">Company</th>
+                  <th class="px-5 py-3.5 font-label text-label-sm text-on-surface-variant">Eligibility</th>
+                  <th class="px-5 py-3.5 font-label text-label-sm text-on-surface-variant">Contact Email</th>
+                  <th class="px-5 py-3.5 font-label text-label-sm text-on-surface-variant">Cooldown Status</th>
+                  <th class="px-4 py-3 font-label text-label-sm text-on-surface-variant text-right min-w-[200px]">Action</th>
+                </tr>
+              </thead>
+              <tbody id="companies-list" class="divide-y divide-outline-variant"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+      <!-- VIEW 4: EMAIL STUDIO -->
+      <section id="view-studio" class="view-panel max-w-6xl mx-auto flex-col gap-6">
+        <header class="flex flex-col gap-1">
+          <h1 class="font-headline text-headline-lg text-on-surface">Email Studio</h1>
+          <p class="font-body text-body-md text-on-surface-variant">Review AI-drafted pitches, swap attached resumes, add links, and send or save to Gmail.</p>
+        </header>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Left Pane: Queue -->
+          <section aria-label="Pending Drafts Queue" class="lg:col-span-4 flex flex-col gap-3">
+            <div class="flex items-center justify-between px-1">
+              <h2 class="font-title text-title-md text-on-surface">Pending Queue</h2>
+              <span id="queue-count-label" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">0 drafts</span>
+            </div>
+            <div id="drafts-queue" class="flex flex-col gap-2.5"></div>
+          </section>
+
+          <!-- Right Pane: Composer -->
+          <section aria-label="Email Composer" class="lg:col-span-8 p-6 rounded-md bg-surface-container-low border border-outline-variant flex flex-col gap-5">
+            <div id="editor-empty" class="py-16 text-center font-body text-body-md text-on-surface-variant">
+              Select a draft on the left—or click <strong class="text-on-surface">Draft Cold Email</strong> on any Opportunity—to edit, attach links, pick a resume, and send.
+            </div>
+
+            <form id="draft-editor-form" class="hidden flex-col gap-5">
+              <div class="flex items-center justify-between">
+                <span class="font-title text-title-md text-on-surface">Compose &amp; Review</span>
+                <span id="editor-status-tag" class="font-mono text-mono-sm px-2.5 py-0.5 rounded-full bg-surface-container-high text-primary">draft</span>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <label class="flex flex-col gap-1.5">
+                  <span class="font-label text-label-lg text-on-surface">Recipient Email</span>
+                  <input id="ed-to" type="email" placeholder="recruiter@company.com" required class="w-full px-3 py-2 rounded bg-surface-container-lowest border border-outline-variant text-mono-md font-mono text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none" />
+                </label>
+
+                <label class="flex flex-col gap-1.5">
+                  <span class="font-label text-label-lg text-on-surface">Attached Resume (Auto-Matched, Editable)</span>
+                  <select id="ed-resume" class="w-full px-3 py-2 rounded bg-surface-container-lowest border border-outline-variant text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"></select>
+                </label>
+              </div>
+
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-lg text-on-surface">Subject</span>
+                <input id="ed-subject" type="text" required class="w-full px-3 py-2 rounded bg-surface-container-lowest border border-outline-variant text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none" />
+              </label>
+
+              <div class="flex flex-col gap-1.5">
+                <span class="font-label text-label-lg text-on-surface">Email Body</span>
+                <textarea id="ed-body" rows="9" required class="w-full p-4 rounded bg-surface-container-lowest border border-outline-variant text-body-md text-on-surface leading-relaxed focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"></textarea>
+              </div>
+
+              <!-- Interactive Link Chips Manager -->
+              <div class="p-4 rounded bg-surface-container border border-outline-variant flex flex-col gap-3">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-label text-label-lg text-on-surface">Embedded Links (Portfolio, GitHub, LinkedIn, Demos)</span>
+                  <button type="button" onclick="addEditorLinkRow()" class="inline-flex items-center gap-1 text-label-sm font-label text-primary hover:underline cursor-pointer">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">add</span>
+                    <span>Add custom link</span>
+                  </button>
+                </div>
+                <div id="ed-links-list" class="flex flex-col gap-2"></div>
+              </div>
+
+              <footer class="pt-3 border-t border-outline-variant flex flex-wrap items-center justify-between gap-3">
+                <button type="submit" class="inline-flex items-center justify-center gap-2 px-3 py-2 rounded bg-transparent text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors duration-state-change cursor-pointer font-label text-label-lg">Save Changes</button>
+                <div class="flex flex-wrap items-center gap-3">
+                  <button type="button" onclick="sendCurrentDraft(true)" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-surface-container-high text-on-surface border border-outline-variant hover:bg-surface-bright transition-colors duration-state-change cursor-pointer">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">drafts</span>
+                    <span class="font-label text-label-lg">Save to Gmail Drafts</span>
+                  </button>
+                  <button type="button" onclick="sendCurrentDraft(false)" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-primary-container text-on-primary-container hover:bg-inverse-primary transition-colors duration-state-change cursor-pointer">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">send</span>
+                    <span class="font-label text-label-lg">Send Email Now</span>
+                  </button>
+                </div>
+              </footer>
+            </form>
+          </section>
+        </div>
+      </section>
+
+      <!-- VIEW 5: GMAIL TWO-SECTIONS -->
+      <section id="view-gmail" class="view-panel max-w-6xl mx-auto flex-col gap-6">
+        <header class="flex flex-wrap items-center justify-between gap-4">
+          <div class="flex flex-col gap-1">
+            <h1 class="font-headline text-headline-lg text-on-surface">Gmail Two-Sections</h1>
+            <p class="font-body text-body-md text-on-surface-variant">Two-way label sync separating outbound cold emails from triaged replies &amp; alerts.</p>
+          </div>
+          <div class="flex items-center gap-3">
+            <button type="button" onclick="simulateInbox()" class="inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded bg-surface-container-high text-on-surface border border-outline-variant hover:bg-surface-bright transition-colors duration-state-change cursor-pointer font-label text-label-lg">+ Test Alert</button>
+            <button type="button" onclick="syncGmailInbox()" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-primary-container text-on-primary-container hover:bg-inverse-primary transition-colors duration-state-change cursor-pointer">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">sync</span>
+              <span class="font-label text-label-lg">Sync Now</span>
+            </button>
+          </div>
+        </header>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+          <!-- Section 1: Sent Cold Emails -->
+          <section class="p-5 rounded-md bg-surface-container-low border border-outline-variant flex flex-col gap-4">
+            <header class="pb-3 border-b border-outline-variant flex items-center justify-between gap-2">
+              <div class="flex flex-col gap-0.5">
+                <h2 class="font-headline text-headline-md text-on-surface">Section 1: Sent Cold Emails</h2>
+                <span class="font-mono text-mono-sm text-primary">Label: <span id="lbl-sent-name">ColdEmail/Sent</span></span>
+              </div>
+              <span id="sent-section-count" class="font-mono text-mono-sm px-2.5 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant tabular-nums">0 sent</span>
+            </header>
+            <div id="sent-emails-list" class="flex flex-col gap-3"></div>
+          </section>
+
+          <!-- Section 2: Opportunities Inbox -->
+          <section class="p-5 rounded-md bg-surface-container-low border border-outline-variant flex flex-col gap-4">
+            <header class="pb-3 border-b border-outline-variant flex items-center justify-between gap-2">
+              <div class="flex flex-col gap-0.5">
+                <h2 class="font-headline text-headline-md text-on-surface">Section 2: Opportunities Inbox</h2>
+                <span class="font-mono text-mono-sm text-success">Label: <span id="lbl-opp-name">ColdEmail/Opportunities</span></span>
+              </div>
+              <span id="opp-section-count" class="font-mono text-mono-sm px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container tabular-nums">0 replies</span>
+            </header>
+            <div id="inbox-list" class="flex flex-col gap-3"></div>
+          </section>
+        </div>
+      </section>
+
+      <!-- VIEW 6: RESUMES & PROFILE -->
+      <section id="view-resumes" class="view-panel max-w-5xl mx-auto flex-col gap-6">
+        <header class="flex flex-col gap-1">
+          <h1 class="font-headline text-headline-lg text-on-surface">Resumes &amp; Profile</h1>
+          <p class="font-body text-body-md text-on-surface-variant">Upload 3–4 tailored resumes and configure your target roles &amp; default links.</p>
+        </header>
+
+        <form id="resume-upload-form" class="p-6 rounded-md bg-surface-container-low border border-dashed border-outline hover:border-primary transition-colors duration-state-change flex flex-col gap-4">
+          <div class="flex items-center gap-4">
+            <div class="w-10 h-10 rounded bg-surface-container-high border border-outline-variant flex items-center justify-center text-primary shrink-0">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">upload_file</span>
+            </div>
+            <div class="flex flex-col gap-0.5">
+              <span class="font-title text-title-md text-on-surface">Upload Tailored Resume (3–4 PDFs/TXTs recommended)</span>
+              <span class="font-body text-body-sm text-on-surface-variant">AI automatically picks the highest-scoring resume per role.</span>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <input type="text" id="res-title" placeholder="Title (e.g. Backend Python Resume)" required class="px-3 py-2 rounded bg-surface-container-lowest border border-outline-variant text-body-sm text-on-surface focus:border-primary focus:outline-none" />
+            <input type="text" id="res-tags" placeholder="Tags (e.g. python, fastapi, sql)" required class="px-3 py-2 rounded bg-surface-container-lowest border border-outline-variant text-body-sm text-on-surface focus:border-primary focus:outline-none" />
+            <input type="file" id="res-file" accept=".pdf,.txt,.md" required class="text-body-sm text-on-surface-variant file:mr-3 file:py-1.5 file:px-3 file:rounded file:border-0 file:bg-surface-container-high file:text-on-surface file:font-label file:text-label-sm cursor-pointer" />
+          </div>
+          <div class="flex items-center justify-between gap-3">
+            <label class="inline-flex items-center gap-2 cursor-pointer text-label-sm text-on-surface">
+              <input type="checkbox" id="res-default" class="rounded-sm bg-surface-container-lowest border-outline text-primary-container focus:ring-primary" />
+              Set as fallback default resume
+            </label>
+            <button type="submit" class="inline-flex items-center gap-2 px-4 py-2 rounded bg-primary-container text-on-primary-container hover:bg-inverse-primary transition-colors duration-state-change cursor-pointer font-label text-label-lg">Upload Resume</button>
+          </div>
+        </form>
+
+        <div id="resumes-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+
+        <form id="profile-form" class="p-6 rounded-md bg-surface-container-low border border-outline-variant flex flex-col gap-4">
+          <h2 class="font-headline text-headline-md text-on-surface">Target Role Preferences &amp; Default Links</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-lg text-on-surface">Full Name</span>
+              <input type="text" id="prof-name" required class="px-3 py-2 rounded bg-surface-container-lowest border border-outline-variant text-body-sm text-on-surface focus:border-primary focus:outline-none" />
+            </label>
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-lg text-on-surface">Target Roles (comma-separated)</span>
+              <input type="text" id="prof-roles" class="px-3 py-2 rounded bg-surface-container-lowest border border-outline-variant text-body-sm text-on-surface focus:border-primary focus:outline-none" />
+            </label>
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-lg text-on-surface">Opportunity Type</span>
+              <select id="prof-type" class="px-3 py-2 rounded bg-surface-container-lowest border border-outline-variant text-body-sm text-on-surface focus:border-primary focus:outline-none">
+                <option value="internship">Internship</option>
+                <option value="full_time">Full-Time</option>
+                <option value="both">Both</option>
+              </select>
+            </label>
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-lg text-on-surface">Availability</span>
+              <input type="text" id="prof-avail" class="px-3 py-2 rounded bg-surface-container-lowest border border-outline-variant text-body-sm text-on-surface focus:border-primary focus:outline-none" />
+            </label>
+          </div>
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-lg text-on-surface">Preferred Locations</span>
+            <input type="text" id="prof-locs" class="px-3 py-2 rounded bg-surface-container-lowest border border-outline-variant text-body-sm text-on-surface focus:border-primary focus:outline-none" />
+          </label>
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-lg text-on-surface">Short Bio / Pitch Summary</span>
+            <textarea id="prof-bio" rows="2" class="px-3 py-2 rounded bg-surface-container-lowest border border-outline-variant text-body-sm text-on-surface focus:border-primary focus:outline-none"></textarea>
+          </label>
+          <div class="flex flex-col gap-2">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-lg text-on-surface">Default Signature Links</span>
+              <button type="button" onclick="addProfileLinkRow()" class="text-label-sm font-label text-primary hover:underline cursor-pointer">+ Add Link</button>
+            </div>
+            <div id="prof-links-list" class="flex flex-col gap-2"></div>
+          </div>
+          <div class="flex justify-end">
+            <button type="submit" class="inline-flex items-center gap-2 px-4 py-2 rounded bg-primary-container text-on-primary-container hover:bg-inverse-primary transition-colors duration-state-change cursor-pointer font-label text-label-lg">Save Profile &amp; Preferences</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- VIEW 7: SETTINGS & GMAIL -->
+      <section id="view-settings" class="view-panel max-w-5xl mx-auto flex-col gap-6">
+        <header class="flex flex-col gap-1">
+          <h1 class="font-headline text-headline-lg text-on-surface">Settings &amp; Gmail</h1>
+          <p class="font-body text-body-md text-on-surface-variant">Connect Gmail OAuth credentials, configure Gemini/OpenAI keys, and set outreach guardrails.</p>
+        </header>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- Gmail OAuth Card -->
+          <div class="p-5 rounded-md bg-surface-container-low border border-outline-variant flex flex-col justify-between gap-4">
+            <div class="flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-title text-title-md text-on-surface">Gmail OAuth &amp; Credentials</span>
+                <span id="settings-gmail-pill" class="font-label text-label-sm px-2.5 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant">Not Connected</span>
+              </div>
+              <p class="font-body text-body-sm text-on-surface-variant">Upload your Google Cloud <code class="font-mono text-mono-sm text-primary">credentials.json</code> to authorize sending and two-way label sync.</p>
+
+              <form id="creds-upload-form" class="p-3.5 rounded bg-surface-container border border-outline-variant flex flex-col gap-2.5">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-mono-sm text-on-surface">credentials.json</span>
+                  <span id="settings-creds-status" class="font-mono text-mono-sm text-warning">Missing</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <input type="file" id="creds-file" accept=".json" required class="flex-1 text-body-sm text-on-surface-variant file:mr-2 file:py-1 file:px-2.5 file:rounded file:border-0 file:bg-surface-container-high file:text-on-surface file:font-label file:text-label-sm cursor-pointer" />
+                  <button type="submit" class="px-3 py-1.5 rounded-sm bg-surface-container-high text-on-surface border border-outline-variant hover:border-primary text-label-sm font-label cursor-pointer">Upload</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="flex items-center justify-between gap-2 pt-2 border-t border-outline-variant">
+              <span id="settings-gmail-account" class="font-mono text-mono-sm text-on-surface-variant">Dry-Run ready</span>
+              <button type="button" onclick="connectGmail()" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-primary-container text-on-primary-container hover:bg-inverse-primary transition-colors duration-state-change cursor-pointer font-label text-label-lg">Connect Gmail Account</button>
+            </div>
+          </div>
+
+          <!-- AI Keys & Guardrails Card -->
+          <form id="settings-form" class="p-5 rounded-md bg-surface-container-low border border-outline-variant flex flex-col gap-4">
+            <span class="font-title text-title-md text-on-surface">AI Provider Keys &amp; Sending Guardrails</span>
+
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-sm text-on-surface-variant">AI Provider</span>
+              <select id="set-ai-provider" class="w-full px-3 py-2 rounded bg-surface-container-lowest border border-outline-variant text-body-sm text-on-surface focus:border-primary focus:outline-none">
+                <option value="auto">Auto (Gemini -> OpenAI -> Built-in Template)</option>
+                <option value="gemini">Google Gemini</option>
+                <option value="openai">OpenAI</option>
+              </select>
+            </label>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-sm text-on-surface-variant">Gemini API Key</span>
+                <input type="password" id="set-gemini-key" placeholder="Leave blank to keep" class="w-full px-3 py-2 rounded bg-surface-container-lowest border border-outline-variant text-mono-sm font-mono text-on-surface focus:border-primary focus:outline-none" />
+              </label>
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-sm text-on-surface-variant">OpenAI API Key</span>
+                <input type="password" id="set-openai-key" placeholder="Leave blank to keep" class="w-full px-3 py-2 rounded bg-surface-container-lowest border border-outline-variant text-mono-sm font-mono text-on-surface focus:border-primary focus:outline-none" />
+              </label>
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-sm text-on-surface-variant">Daily Send Limit</span>
+                <input type="number" id="set-daily-limit" min="1" max="200" class="w-full px-3 py-2 rounded bg-surface-container-lowest border border-outline-variant text-mono-md font-mono text-on-surface tabular-nums focus:border-primary focus:outline-none" />
+              </label>
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-sm text-on-surface-variant">Company Cooldown (Days)</span>
+                <input type="number" id="set-cooldown" min="0" max="365" class="w-full px-3 py-2 rounded bg-surface-container-lowest border border-outline-variant text-mono-md font-mono text-on-surface tabular-nums focus:border-primary focus:outline-none" />
+              </label>
+            </div>
+
+            <label class="inline-flex items-center gap-2 cursor-pointer text-body-sm text-on-surface">
+              <input type="checkbox" id="set-dry-run" class="rounded-sm bg-surface-container-lowest border-outline text-primary-container focus:ring-primary" />
+              Dry-Run Mode (test full workflow locally without sending real emails)
+            </label>
+
+            <div class="flex justify-end pt-2 border-t border-outline-variant">
+              <button type="submit" class="inline-flex items-center gap-2 px-4 py-2 rounded bg-primary-container text-on-primary-container hover:bg-inverse-primary transition-colors duration-state-change cursor-pointer font-label text-label-lg">Save Settings</button>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal for Manual Opportunity -->
+  <div id="manual-opp-modal" class="fixed inset-0 bg-black/70 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
+    <div class="w-full max-w-md p-6 rounded-md bg-surface-container-low border border-outline-variant flex flex-col gap-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-title text-title-md text-on-surface">Add Opportunity Manually</h3>
+        <button type="button" onclick="closeManualOppModal()" class="px-2.5 py-1 rounded bg-surface-container-high text-on-surface-variant hover:text-on-surface text-label-sm cursor-pointer">Close</button>
+      </div>
+      <form id="manual-opp-form" class="flex flex-col gap-3">
+        <input type="text" id="mo-company" placeholder="Company Name" required class="px-3 py-2 rounded bg-surface-container-lowest border border-outline-variant text-body-sm text-on-surface focus:border-primary focus:outline-none" />
+        <input type="text" id="mo-title" placeholder="Role Title (e.g. Backend Engineering Intern)" required class="px-3 py-2 rounded bg-surface-container-lowest border border-outline-variant text-body-sm text-on-surface focus:border-primary focus:outline-none" />
+        <input type="email" id="mo-email" placeholder="Recruiter / Hiring Email (optional)" class="px-3 py-2 rounded bg-surface-container-lowest border border-outline-variant text-body-sm text-on-surface focus:border-primary focus:outline-none" />
+        <input type="url" id="mo-url" placeholder="Job Posting URL (optional)" class="px-3 py-2 rounded bg-surface-container-lowest border border-outline-variant text-body-sm text-on-surface focus:border-primary focus:outline-none" />
+        <textarea id="mo-desc" rows="3" placeholder="Role description or notes..." class="px-3 py-2 rounded bg-surface-container-lowest border border-outline-variant text-body-sm text-on-surface focus:border-primary focus:outline-none"></textarea>
+        <label class="inline-flex items-center gap-2 cursor-pointer text-label-sm text-on-surface">
+          <input type="checkbox" id="mo-intern" checked class="rounded-sm bg-surface-container-lowest border-outline text-primary-container focus:ring-primary" />
+          Internship
+        </label>
+        <button type="submit" class="px-4 py-2 rounded bg-primary-container text-on-primary-container hover:bg-inverse-primary font-label text-label-lg cursor-pointer">Add Opportunity</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast-container" class="fixed bottom-5 right-5 flex flex-col gap-2 z-50"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
